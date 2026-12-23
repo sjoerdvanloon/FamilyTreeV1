@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sjoerdvanloon/FamilyTreeV1/contract/family-tree.schema.json",
+  "title": "Family tree, contract version 1",
+  "description": "One tree.json per tree. Structure only; the rules between records (proof, dates, references) are in src/validate.ts and contract/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "title", "root", "people", "facts", "links", "sources", "media", "searches"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema": { "const": 1 },
+    "title": { "$ref": "#/$defs/text" },
+    "root": { "$ref": "#/$defs/personId" },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowedNames": {
+          "description": "Full names that may stand in the public version although a hidden person has the same name.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "people": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/person" } },
+    "facts": { "type": "array", "items": { "$ref": "#/$defs/fact" } },
+    "links": { "type": "array", "items": { "$ref": "#/$defs/link" } },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "media": { "type": "array", "items": { "$ref": "#/$defs/media" } },
+    "searches": { "type": "array", "items": { "$ref": "#/$defs/search" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "personId": { "type": "string", "pattern": "^p[1-9]\\d*$" },
+    "sourceId": { "type": "string", "pattern": "^s[1-9]\\d*$" },
+    "date": {
+      "description": "1802-05-03, 1802-05, 1802, ~1802 (about), <1802 (in or before), >1802 (in or after) or 1800/1805 (between).",
+      "type": "string",
+      "pattern": "^([~<>]?\\d{4}(-\\d{2}(-\\d{2})?)?|\\d{4}(-\\d{2}(-\\d{2})?)?/\\d{4}(-\\d{2}(-\\d{2})?)?)$"
+    },
+    "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "grade": { "description": "A documented, F family statement, B likely, C tentative.", "enum": ["A", "F", "B", "C"] },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceId" } },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "given", "surname", "sex"],
+      "properties": {
+        "id": { "$ref": "#/$defs/personId" },
+        "given": { "type": "string" },
+        "surname": { "type": "string" },
+        "alsoKnownAs": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "sex": { "enum": ["m", "f", "unknown"] },
+        "living": { "description": "true hides this person whatever the dates say. Leave it out when unknown.", "type": "boolean" },
+        "private": { "description": "true hides this person from the public version, also when they died long ago.", "type": "boolean" },
+        "summary": { "$ref": "#/$defs/text" },
+        "privateNote": { "$ref": "#/$defs/text" }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "people", "grade", "sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^f[1-9]\\d*$" },
+        "type": { "enum": ["birth", "baptism", "marriage", "divorce", "death", "burial", "residence", "occupation", "military", "emigration", "inheritance", "mention", "other"] },
+        "people": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["person", "role"],
+            "properties": {
+              "person": { "$ref": "#/$defs/personId" },
+              "role": { "enum": ["subject", "partner", "parent", "child", "witness", "declarant", "other"] }
+            }
+          }
+        },
+        "date": { "$ref": "#/$defs/date" },
+        "place": { "$ref": "#/$defs/text" },
+        "value": { "description": "The occupation, the address or what else the fact says.", "$ref": "#/$defs/text" },
+        "grade": { "$ref": "#/$defs/grade" },
+        "sources": { "$ref": "#/$defs/sources" },
+        "note": { "$ref": "#/$defs/text" },
+        "privateNote": { "$ref": "#/$defs/text" },
+        "private": { "type": "boolean" }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "from", "to", "status", "grade", "reasons"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^l[1-9]\\d*$" },
+        "type": { "description": "parent: `from` is a parent of `to`. partner: the order means nothing.", "enum": ["parent", "partner"] },
+        "from": { "$ref": "#/$defs/personId" },
+        "to": { "$ref": "#/$defs/personId" },
+        "kind": { "description": "Only for parent; left out means birth.", "enum": ["birth", "legal", "adoptive", "step", "foster"] },
+        "status": { "enum": ["accepted", "candidate", "refuted"] },
+        "grade": { "$ref": "#/$defs/grade" },
+        "reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "sources"],
+            "properties": {
+              "text": { "$ref": "#/$defs/text" },
+              "sources": { "$ref": "#/$defs/sources" }
+            }
+          }
+        },
+        "privateNote": { "$ref": "#/$defs/text" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title", "seen"],
+      "properties": {
+        "id": { "$ref": "#/$defs/sourceId" },
+        "kind": { "enum": ["civil-record", "church-book", "population-register", "deed", "memorial-card", "newspaper", "book", "genealogy", "family", "other"] },
+        "title": { "$ref": "#/$defs/text" },
+        "seen": { "description": "What was read: the original or a scan of it, an index entry, somebody's transcription, or a statement.", "enum": ["original", "index", "transcription", "statement"] },
+        "archive": { "$ref": "#/$defs/text" },
+        "reference": { "description": "Inventory number, folio, deed number.", "$ref": "#/$defs/text" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "accessed": { "$ref": "#/$defs/day" },
+        "private": { "type": "boolean" }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "file", "title", "people", "sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^m[1-9]\\d*$" },
+        "kind": { "enum": ["memorial-card", "photo", "scan", "other"] },
+        "file": { "description": "A file in the tree's media folder.", "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*\\.(jpg|jpeg|png|webp|svg)$" },
+        "title": { "$ref": "#/$defs/text" },
+        "people": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/personId" } },
+        "text": { "description": "What it says, typed over.", "$ref": "#/$defs/text" },
+        "sources": { "$ref": "#/$defs/sources" },
+        "private": { "type": "boolean" }
+      }
+    },
+    "search": {
+      "description": "One step of the worklist that was tried for one person, also when it gave nothing.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["person", "step", "date", "result", "where"],
+      "properties": {
+        "person": { "$ref": "#/$defs/personId" },
+        "step": { "enum": ["family-papers", "marriage", "own-records", "children-records", "population-register", "card-and-press", "siblings-and-witnesses", "church-books", "court-and-notary"] },
+        "date": { "$ref": "#/$defs/day" },
+        "result": { "description": "partial and unavailable keep the step open.", "enum": ["found", "nothing", "ambiguous", "partial", "unavailable"] },
+        "where": { "description": "Archive or site, and the spelling that was tried.", "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

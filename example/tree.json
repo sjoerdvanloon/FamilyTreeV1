@@ -1,0 +1,81 @@
+{
+  "$schema": "../contract/family-tree.schema.json",
+  "schema": 1,
+  "title": "Familie Voorbeeld (verzonnen)",
+  "root": "p1",
+  "people": [
+    { "id": "p1", "given": "Noor", "surname": "Voorbeeld", "sex": "f", "living": true },
+    { "id": "p2", "given": "Daan", "surname": "Voorbeeld", "sex": "m", "living": true, "privateNote": "Verzonnen privénotitie: telefoonnummer opvragen bij Noor." },
+    { "id": "p3", "given": "Eva", "surname": "Linde", "sex": "f", "living": true },
+    { "id": "p4", "given": "Willem", "surname": "Voorbeeld", "sex": "m", "summary": "Bakker in Voorbeelddorp. Alle mensen, plaatsen en bronnen in deze stamboom zijn verzonnen." },
+    { "id": "p5", "given": "Johanna", "surname": "Bloem", "sex": "f" },
+    { "id": "p6", "given": "Karel", "surname": "Linde", "sex": "m" },
+    { "id": "p7", "given": "Maria", "surname": "Duin", "sex": "f" },
+    { "id": "p8", "given": "Cornelis", "surname": "Voorbeeld", "alsoKnownAs": ["Kees Voorbeelt"], "sex": "m" },
+    { "id": "p9", "given": "Anna", "surname": "Veld", "sex": "f" },
+    { "id": "p10", "given": "Pieter", "surname": "Bloem", "sex": "m" },
+    { "id": "p11", "given": "Lena", "surname": "Voorbeeld", "sex": "f" },
+    { "id": "p12", "given": "Adriaan", "surname": "Voorbeeld", "sex": "m" },
+    { "id": "p13", "given": "Catharina", "surname": "Beek", "sex": "f" },
+    { "id": "p14", "given": "Hendrik", "surname": "Bloem", "sex": "m" }
+  ],
+  "facts": [
+    { "id": "f1", "type": "birth", "people": [{ "person": "p1", "role": "subject" }], "date": "1988-04-12", "place": "Voorbeeldstad", "grade": "F", "sources": ["s1"] },
+    { "id": "f2", "type": "birth", "people": [{ "person": "p2", "role": "subject" }], "date": "1955", "place": "Voorbeelddorp", "grade": "F", "sources": ["s1"] },
+    { "id": "f3", "type": "birth", "people": [{ "person": "p4", "role": "subject" }, { "person": "p8", "role": "parent" }, { "person": "p9", "role": "parent" }], "date": "1920-03-05", "place": "Voorbeelddorp", "grade": "A", "sources": ["s2"] },
+    { "id": "f4", "type": "occupation", "people": [{ "person": "p4", "role": "subject" }], "value": "Bakker", "date": "~1950", "place": "Voorbeelddorp", "grade": "A", "sources": ["s3"] },
+    { "id": "f5", "type": "death", "people": [{ "person": "p4", "role": "subject" }], "date": "1995-11-20", "place": "Voorbeelddorp", "grade": "A", "sources": ["s3"] },
+    { "id": "f6", "type": "birth", "people": [{ "person": "p5", "role": "subject" }], "date": "1924", "grade": "A", "sources": ["s3"] },
+    { "id": "f7", "type": "death", "people": [{ "person": "p5", "role": "subject" }], "date": "2001-01-09", "place": "Voorbeelddorp", "grade": "F", "sources": ["s1"] },
+    { "id": "f8", "type": "marriage", "people": [{ "person": "p4", "role": "partner" }, { "person": "p5", "role": "partner" }], "date": "1948-05-01", "place": "Voorbeelddorp", "grade": "F", "sources": ["s1"] },
+    { "id": "f9", "type": "death", "people": [{ "person": "p6", "role": "subject" }], "date": "1990", "grade": "F", "sources": ["s1"] },
+    { "id": "f10", "type": "marriage", "people": [{ "person": "p8", "role": "partner" }, { "person": "p9", "role": "partner" }, { "person": "p12", "role": "parent" }, { "person": "p13", "role": "parent" }], "date": "1914-10-14", "place": "Voorbeelddorp", "grade": "A", "sources": ["s4"] },
+    { "id": "f11", "type": "birth", "people": [{ "person": "p8", "role": "subject" }], "date": "1885-07-02", "place": "Voorbeelddorp", "grade": "A", "sources": ["s4"] },
+    { "id": "f12", "type": "death", "people": [{ "person": "p8", "role": "subject" }], "date": "1950-02", "place": "Voorbeelddorp", "grade": "A", "sources": ["s5"] },
+    { "id": "f13", "type": "residence", "people": [{ "person": "p8", "role": "subject" }, { "person": "p9", "role": "other" }], "value": "Dorpsstraat 1", "date": "1914/1930", "place": "Voorbeelddorp", "grade": "A", "sources": ["s5"] },
+    { "id": "f14", "type": "birth", "people": [{ "person": "p9", "role": "subject" }], "date": "1890", "grade": "A", "sources": ["s4"] },
+    { "id": "f15", "type": "birth", "people": [{ "person": "p11", "role": "subject" }, { "person": "p8", "role": "parent" }, { "person": "p9", "role": "parent" }], "date": "1917-09-30", "place": "Voorbeelddorp", "grade": "A", "sources": ["s5"] },
+    { "id": "f16", "type": "death", "people": [{ "person": "p11", "role": "subject" }], "date": "1918-11-03", "place": "Voorbeelddorp", "grade": "A", "sources": ["s5"] },
+    { "id": "f17", "type": "birth", "people": [{ "person": "p12", "role": "subject" }], "date": "~1850", "grade": "B", "sources": ["s4"], "note": "Berekend uit zijn leeftijd bij het huwelijk van zijn zoon." },
+    { "id": "f18", "type": "birth", "people": [{ "person": "p10", "role": "subject" }], "date": "~1890", "grade": "B", "sources": ["s3"] },
+    { "id": "f19", "type": "birth", "people": [{ "person": "p14", "role": "subject" }], "date": "1888-01-15", "place": "Naburen", "grade": "A", "sources": ["s6"] }
+  ],
+  "links": [
+    { "id": "l1", "type": "parent", "from": "p2", "to": "p1", "status": "accepted", "grade": "F", "reasons": [{ "text": "Eigen opgave.", "sources": ["s1"] }] },
+    { "id": "l2", "type": "parent", "from": "p3", "to": "p1", "status": "accepted", "grade": "F", "reasons": [{ "text": "Eigen opgave.", "sources": ["s1"] }] },
+    { "id": "l3", "type": "parent", "from": "p4", "to": "p2", "status": "accepted", "grade": "F", "reasons": [{ "text": "Opgave van de familie.", "sources": ["s1"] }] },
+    { "id": "l4", "type": "parent", "from": "p5", "to": "p2", "status": "accepted", "grade": "F", "reasons": [{ "text": "Opgave van de familie.", "sources": ["s1"] }] },
+    { "id": "l5", "type": "parent", "from": "p6", "to": "p3", "status": "accepted", "grade": "F", "reasons": [{ "text": "Opgave van de familie.", "sources": ["s1"] }] },
+    { "id": "l6", "type": "parent", "from": "p7", "to": "p3", "status": "accepted", "grade": "F", "reasons": [{ "text": "Opgave van de familie.", "sources": ["s1"] }] },
+    { "id": "l7", "type": "parent", "from": "p8", "to": "p4", "status": "accepted", "grade": "A", "reasons": [{ "text": "De geboorteakte van Willem noemt beide ouders.", "sources": ["s2"] }] },
+    { "id": "l8", "type": "parent", "from": "p9", "to": "p4", "status": "accepted", "grade": "A", "reasons": [{ "text": "De geboorteakte van Willem noemt beide ouders.", "sources": ["s2"] }] },
+    { "id": "l9", "type": "parent", "from": "p8", "to": "p11", "status": "accepted", "grade": "A", "reasons": [{ "text": "Het gezin staat bij elkaar in het bevolkingsregister.", "sources": ["s5"] }] },
+    { "id": "l10", "type": "parent", "from": "p9", "to": "p11", "status": "accepted", "grade": "A", "reasons": [{ "text": "Het gezin staat bij elkaar in het bevolkingsregister.", "sources": ["s5"] }] },
+    { "id": "l11", "type": "parent", "from": "p12", "to": "p8", "status": "accepted", "grade": "A", "reasons": [{ "text": "De huwelijksakte van Cornelis noemt zijn ouders. Alleen de index is gelezen.", "sources": ["s4"] }] },
+    { "id": "l12", "type": "parent", "from": "p13", "to": "p8", "status": "accepted", "grade": "A", "reasons": [{ "text": "De huwelijksakte van Cornelis noemt zijn ouders. Alleen de index is gelezen.", "sources": ["s4"] }] },
+    { "id": "l13", "type": "parent", "from": "p10", "to": "p5", "status": "accepted", "grade": "B", "reasons": [{ "text": "Het bidprentje noemt haar een dochter van Pieter Bloem.", "sources": ["s3"] }, { "text": "In het register woont een Pieter Bloem met een dochter Johanna van dezelfde leeftijd.", "sources": ["s5"] }] },
+    { "id": "l14", "type": "parent", "from": "p14", "to": "p5", "status": "refuted", "grade": "C", "reasons": [{ "text": "Dezelfde achternaam en leeftijd, maar Hendrik vertrok voor haar geboorte zonder gezin naar Naburen.", "sources": ["s6"] }] },
+    { "id": "l15", "type": "partner", "from": "p4", "to": "p5", "status": "accepted", "grade": "F", "reasons": [{ "text": "Trouwfoto in het familiealbum.", "sources": ["s1"] }] },
+    { "id": "l16", "type": "partner", "from": "p8", "to": "p9", "status": "accepted", "grade": "A", "reasons": [{ "text": "Huwelijksakte.", "sources": ["s4"] }] }
+  ],
+  "sources": [
+    { "id": "s1", "kind": "family", "title": "Opgave van de familie (verzonnen)", "seen": "statement", "accessed": "2026-12-23" },
+    { "id": "s2", "kind": "civil-record", "title": "Geboorteakte Voorbeelddorp 1920, akte 12 (verzonnen)", "seen": "original", "archive": "Voorbeeldarchief", "reference": "Inventaris 1, akte 12", "accessed": "2026-12-23" },
+    { "id": "s3", "kind": "memorial-card", "title": "Bidprentje Willem Voorbeeld (verzonnen)", "seen": "original", "archive": "Voorbeeldcollectie", "accessed": "2026-12-23" },
+    { "id": "s4", "kind": "civil-record", "title": "Huwelijksakte Voorbeelddorp 1914, akte 7 (verzonnen)", "seen": "index", "archive": "Voorbeeldarchief", "reference": "Inventaris 2, akte 7", "accessed": "2026-12-23" },
+    { "id": "s5", "kind": "population-register", "title": "Bevolkingsregister Voorbeelddorp 1910-1930 (verzonnen)", "seen": "original", "archive": "Voorbeeldarchief", "reference": "Inventaris 3, folio 20", "accessed": "2026-12-23" },
+    { "id": "s6", "kind": "population-register", "title": "Bevolkingsregister Naburen 1910-1930 (verzonnen)", "seen": "original", "archive": "Voorbeeldarchief", "reference": "Inventaris 9, folio 3", "accessed": "2026-12-23" }
+  ],
+  "media": [
+    { "id": "m1", "kind": "memorial-card", "file": "prentje-voorbeeld.svg", "title": "Bidprentje van Willem", "people": ["p4"], "text": "Ter herinnering aan\nWillem Voorbeeld\nbakker te Voorbeelddorp\n1920 - 1995\n(verzonnen)", "sources": ["s3"] }
+  ],
+  "searches": [
+    { "person": "p1", "step": "family-papers", "date": "2026-12-23", "result": "found", "where": "Thuis", "sources": ["s1"] },
+    { "person": "p4", "step": "own-records", "date": "2026-12-23", "result": "found", "where": "Voorbeeldarchief", "sources": ["s2"] },
+    { "person": "p4", "step": "card-and-press", "date": "2026-12-23", "result": "found", "where": "Voorbeeldcollectie", "sources": ["s3"] },
+    { "person": "p5", "step": "own-records", "date": "2026-12-23", "result": "unavailable", "where": "Voorbeeldarchief, geboorte 1924", "note": "Nog niet openbaar." },
+    { "person": "p8", "step": "marriage", "date": "2026-12-23", "result": "found", "where": "Voorbeeldarchief", "sources": ["s4"] },
+    { "person": "p8", "step": "population-register", "date": "2026-12-23", "result": "found", "where": "Voorbeeldarchief", "sources": ["s5"] },
+    { "person": "p10", "step": "marriage", "date": "2026-12-23", "result": "nothing", "where": "Voorbeeldarchief: Bloem, Blom, Bloom" }
+  ]
+}

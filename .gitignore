@@ -1,0 +1,4 @@
+node_modules/
+# Built sites; out/full can hold people who are alive
+out/
+.claude/settings.local.json

@@ -1,0 +1,31 @@
+{
+  "name": "familytree",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A data contract, a barebones site and a research skill for a family tree, without anybody's family data",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.ts",
+    "dev:public": "node scripts/serve.ts --public",
+    "build": "node scripts/build.ts",
+    "tree": "node scripts/tree.ts",
+    "archive": "node research/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node scripts/test.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run tree -- check --tree example && npm run build -- --tree example"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@sjoerdvanloon/healthkit": "file:vendor/sjoerdvanloon-healthkit-0.7.0.tgz",
+    "@sjoerdvanloon/ui": "file:vendor/sjoerdvanloon-ui-0.29.0.tgz",
+    "@sjoerdvanloon/ui-viz": "file:vendor/sjoerdvanloon-ui-viz-0.9.0.tgz",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.0.0"
+  }
+}

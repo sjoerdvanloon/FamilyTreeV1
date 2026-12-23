@@ -1,0 +1,199 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-23T16:04Z",
+   "title": "Start van het voorbeeld",
+   "report": "Alles in deze stamboom is verzonnen.",
+   "people": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14"
+   ],
+   "facts": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18",
+    "f19"
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "media": [
+    "m1"
+   ],
+   "links": [
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5",
+    "l6",
+    "l7",
+    "l8",
+    "l9",
+    "l10",
+    "l11",
+    "l12",
+    "l13",
+    "l14",
+    "l15",
+    "l16"
+   ],
+   "raised": [],
+   "lowered": [],
+   "refuted": [
+    "l14"
+   ],
+   "removed": [],
+   "searches": 7
+  }
+ ],
+ "state": {
+  "people": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14"
+  ],
+  "facts": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9",
+   "f10",
+   "f11",
+   "f12",
+   "f13",
+   "f14",
+   "f15",
+   "f16",
+   "f17",
+   "f18",
+   "f19"
+  ],
+  "sources": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6"
+  ],
+  "media": [
+   "m1"
+  ],
+  "links": {
+   "l1": [
+    "F",
+    "accepted"
+   ],
+   "l2": [
+    "F",
+    "accepted"
+   ],
+   "l3": [
+    "F",
+    "accepted"
+   ],
+   "l4": [
+    "F",
+    "accepted"
+   ],
+   "l5": [
+    "F",
+    "accepted"
+   ],
+   "l6": [
+    "F",
+    "accepted"
+   ],
+   "l7": [
+    "A",
+    "accepted"
+   ],
+   "l8": [
+    "A",
+    "accepted"
+   ],
+   "l9": [
+    "A",
+    "accepted"
+   ],
+   "l10": [
+    "A",
+    "accepted"
+   ],
+   "l11": [
+    "A",
+    "accepted"
+   ],
+   "l12": [
+    "A",
+    "accepted"
+   ],
+   "l13": [
+    "B",
+    "accepted"
+   ],
+   "l14": [
+    "C",
+    "refuted"
+   ],
+   "l15": [
+    "F",
+    "accepted"
+   ],
+   "l16": [
+    "A",
+    "accepted"
+   ]
+  },
+  "searches": 7
+ }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl" data-sj-style="gallery" data-sj-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Stamboom</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./site/style.css">
+  <script type="importmap">
+    { "imports": { "@sjoerdvanloon/ui": "./ui/elements.mjs", "@sjoerdvanloon/ui/themes": "./ui/themes.mjs", "@sjoerdvanloon/ui-viz": "./ui-viz/index.mjs" } }
+  </script>
+  <script type="module" src="./site/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1 id="title">Stamboom</h1>
+    <p id="view" role="note"></p>
+    <sj-tabs id="tabs"></sj-tabs>
+  </header>
+  <main>
+    <section id="view-boom" role="tabpanel" aria-labelledby="view-tab-boom" tabindex="0"></section>
+    <section id="view-personen" role="tabpanel" aria-labelledby="view-tab-personen" tabindex="0" hidden></section>
+    <section id="view-onderzoek" role="tabpanel" aria-labelledby="view-tab-onderzoek" tabindex="0" hidden></section>
+    <section id="view-bronnen" role="tabpanel" aria-labelledby="view-tab-bronnen" tabindex="0" hidden></section>
+  </main>
+  <sj-dialog id="dossier"></sj-dialog>
+  <noscript>Deze stamboom heeft JavaScript nodig.</noscript>
+</body>
+</html>

@@ -2,3 +2,9 @@ node_modules/
 # Built sites; out/full can hold people who are alive
 out/
 .claude/settings.local.json
+
+# repokit:start 25b2618a (written by RepoKit; change it there, not here)
+# Values never go in git; .env.example holds only the names
+.env*
+!.env.example
+# repokit:end

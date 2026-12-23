@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "profile": "local-app",
+  "exceptions": {
+    "settings-store": "Two local folders and a port, no secret: nothing to keep in Infisical. The first secret brings a project"
+  }
+}

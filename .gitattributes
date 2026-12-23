@@ -1,1 +1,6 @@
 * text=auto eol=lf
+
+# repokit:start d350ab1a (written by RepoKit; change it there, not here)
+# Vendored archives are binary: a line-ending setting would break their hash
+*.tgz binary
+# repokit:end

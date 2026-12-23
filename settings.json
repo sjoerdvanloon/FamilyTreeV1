@@ -1,0 +1,8 @@
+{
+  "about": "Every setting FamilyTree reads. All are optional and local: two folders on this computer and a port. There is no secret, so there is no Infisical project; the first secret brings one.",
+  "settings": [
+    { "name": "FAMILYTREE_FOLDER", "secret": false, "hosted": "forbidden", "description": "The tree to work on when --tree is left out. Default: the fictional example" },
+    { "name": "FAMILYTREE_CACHE", "secret": false, "hosted": "forbidden", "description": "Where answers of Open Archieven are kept. Default: .familytree/cache in the home folder" },
+    { "name": "PORT", "secret": false, "hosted": "forbidden", "description": "The port of npm run dev. Default: 4190" }
+  ]
+}

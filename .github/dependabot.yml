@@ -1,0 +1,19 @@
+# Update PRs go through the normal PR flow with the local checks. Vendored modules (file:vendor/...) are not touched.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # The Node types follow engines.node: raise both together by hand.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

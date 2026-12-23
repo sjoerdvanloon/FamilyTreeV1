@@ -47,6 +47,7 @@ export class Model {
   years(id: string): string {
     const year = (...types: Fact['type'][]) => { const dated = types.flatMap(t => this.own(id, t)).find(f => f.date); return dated?.date ? shortYear(dated.date) : ''; };
     const from = year('birth', 'baptism'), to = year('death', 'burial');
+    if (from && !to && this.people.get(id)?.living) return from;
     return from || to ? `${from || '?'} – ${to || '?'}` : '';
   }
 

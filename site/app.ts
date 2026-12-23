@@ -143,8 +143,12 @@ function dossier(p: Person) {
   if (!parts.length) parts.push(el('p', {}, 'Over deze persoon staat niets in deze versie.'));
   dialog.heading = fullName(p);
   dialog.description = [model.years(p.id), p.alsoKnownAs?.length ? `ook ${p.alsoKnownAs.join(', ')}` : ''].filter(Boolean).join(' · ');
-  dialog.replaceChildren(...parts);
-  if (!dialog.isOpen) dialog.open();
+  const top = el('span', { tabIndex: -1 });
+  dialog.replaceChildren(top, ...parts);
+  if (!dialog.isOpen) { dialog.open(); return; }
+  // From one person to the next: start at the top again, and keep the focus inside, because the button that was used is gone.
+  top.focus({ preventScroll: true });
+  top.scrollIntoView({ block: 'end' });
 }
 
 let current: string = TABS[0][0];

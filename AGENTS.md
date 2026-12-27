@@ -6,16 +6,16 @@ A data contract, a barebones site and a research skill for a family tree. No fam
 
 - `npm run check`: typecheck, lint, tests, the contract check and the public build of the example. This is the only gate.
 - `npm run dev`: the example, or another tree with `-- --tree <folder>`, at http://localhost:4190.
-- `npm run tree -- check | worklist | round | new` and `npm run archive -- …`: see the README.
+- `npm run tree -- check | worklist | lines | round | new` and `npm run archive -- …`: see the README.
 
 ## Architecture
 
 - `contract/`: the schema and its explanation. `src/contract.ts` has the same in types; a test compares the words.
-- `src/`: pure functions on a tree, no files: `validate` (shape and rules), `privacy` (the public version), `model` (family questions, the pedigree), `worklist` (order of sources, the gate per generation), `timeline`, `dates`.
+- `src/`: pure functions on a tree, no files: `validate` (shape and rules), `privacy` (the public version), `model` (family questions, the pedigree), `worklist` (order of sources, the gate per generation), `lines` (how far each long line is proven), `timeline`, `dates`.
 - `scripts/`: files and the command line. `build.ts` strips the types and copies SjoerdUi; there is no bundler.
 - `site/`: the pages. They show `data/tree.json` and decide nothing about privacy.
-- `research/`: the client of Open Archieven and comparing names. Answers are cached outside every repository.
-- `.claude/skills/stamboom-onderzoek/`: how the research is done.
+- `research/`: the client of Open Archieven, comparing names, and `link` (the three tests on one parent link). Answers are cached outside every repository.
+- `.claude/skills/`: how the research is done. `stamboom-onderzoek` holds the hard rules and the references; the four smaller skills point to them and never repeat or change them.
 - Shared modules: SjoerdUi and its Viz package on the site, HealthKit for `version.json`. The architecture of all apps is in [ArchitectureV1](https://github.com/sjoerdvanloon/ArchitectureV1).
 
 ## Delivery workflow

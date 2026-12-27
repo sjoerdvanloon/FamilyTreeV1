@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { FACT_TYPES, GRADES, SOURCE_KINDS, STEPS, type Tree } from '../src/contract.ts';
 import { formatDate, isRealDate, yearRange } from '../src/dates.ts';
+import { lines } from '../src/lines.ts';
 import { Model } from '../src/model.ts';
 import { validate } from '../src/validate.ts';
 import { currentGeneration, worklist } from '../src/worklist.ts';
@@ -72,6 +73,16 @@ test('the places in the pedigree follow the links', () => {
   const places = (t: Tree) => Object.fromEntries(new Model(t).ancestors().map(a => [a.place, a.person.id]));
   assert.deepEqual(places(example()), { 1: 'p1', 2: 'p2', 3: 'p3', 4: 'p4', 5: 'p5', 6: 'p6', 7: 'p7', 8: 'p8', 9: 'p9', 10: 'p10', 16: 'p12', 17: 'p13' });
   assert.deepEqual(new Model(example()).siblings('p4').map(s => [s.person.id, s.shared]), [['p11', 2]]);
+});
+
+test('a line is proven up to its first weak link, and that link carries everybody behind it', () => {
+  const tree = example(), before = lines(tree), end = before.longest[0]?.end;
+  assert.ok(end && before.longest[0]?.safe === end.generation);
+  const parent = new Model(tree).ancestors().find(a => a.place === end.place >> 1), link = tree.links.find(l => l.id === parent?.link?.id);
+  assert.ok(link && parent); link.grade = 'B';
+  const after = lines(tree), weak = after.weak.find(w => w.ancestor.link?.id === link.id);
+  assert.equal(after.longest[0]?.safe, parent.generation - 1);
+  assert.ok(weak && weak.behind >= 2 && !after.weak.some(w => w.ancestor.place === end.place));
 });
 
 test('the worklist stays in the nearest open generation and follows the order', () => {

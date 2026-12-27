@@ -18,13 +18,17 @@ const GROUPS: [string, RegExp][] = [
   ['catharina', /^(kata|kat|trin|trijn)/], ['elisabeth', /^(elis|lisb|lijsb|betje|isab)/], ['maria', /^(mari(?!n)|mar[ie]k)/], ['martinus', /^(mart|marin)(?!.*a$)/],
   ['antoon', /^(ant|toni|teun)(?!.*(a|et|ke)$)/], ['anna', /^(an|ene)/], ['jacob', /^jak(?!.*a$)/], ['jacoba', /^jak/], ['francis', /^fran(?!.*a$)/], ['francisca', /^fran/],
   ['christiaan', /^krist(?!.*a$)/], ['christina', /^krist/], ['nicolaas', /^(nik|klas)/], ['lambert', /^lamb/], ['laurens', /^(laur|lour)/], ['matthijs', /^(mat|tijs|tis)/],
-  ['gijsbert', /^gi[sj]/], ['govert', /^(god|gov)/], ['joost', /^(jost|jud|jodo)/], ['helena', /^(hel|len)/], ['margaretha', /^(marg|griet)/],
+  ['gijsbert', /^gi[sj]/], ['govert', /^(god|gov)/], ['joost', /^(jost|jud|jodo)/], ['arnold', /^(arn|art)(?!.*a$)/], ['leonard', /^(lend|lenard|leon)(?!.*a$)/], ['helena', /^(hel|len)/], ['margaretha', /^(marg|griet)/],
 ];
 /** The Dutch form of a first name, or its first four levelled letters. */
 export function firstName(name: string): string {
   const word = level(name).split(' ')[0] ?? '';
   return GROUPS.find(([, form]) => form.test(word))?.[0] ?? word.slice(0, 4);
 }
+
+/** Is this word made of the father's first name? Janse, Jansen, Janz, Jans, Joannis and Joannes all belong to a Jan. */
+export const isFatherName = (word: string, father: string): boolean =>
+  [word, word.replace(/(?<=.{3})(ss?en?|sz?|z|zoon|dr)\.?$/i, '')].some(w => firstName(w) === firstName(father));
 
 export function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);

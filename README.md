@@ -5,7 +5,7 @@ The starting point for a family tree of anybody: a data contract, a barebones si
 | Part | Where |
 | --- | --- |
 | The data contract | [contract/README.md](contract/README.md), [family-tree.schema.json](contract/family-tree.schema.json) |
-| The research skill, `stamboom-onderzoek` | [.claude/skills/stamboom-onderzoek/SKILL.md](.claude/skills/stamboom-onderzoek/SKILL.md) |
+| The research skills | [.claude/skills/](.claude/skills/), see below |
 | The site: fan, people, dossier, research, sources | [site/](site/) |
 | Searching Open Archieven | [research/](research/) |
 | A fictional family to look at | [example/](example/) |
@@ -21,6 +21,20 @@ npm run dev -- --tree C:\code\FamilyJansen
 
 `worklist` says what to do next. Without `--tree` every command uses the fictional family.
 
+## The research skills
+
+Open this folder in Claude Code and ask in your own words, in Dutch or English. You need [Node.js](https://nodejs.org) 24 or newer; the searches use the public index of Open Archieven and need no account.
+
+| Skill | Ask for example |
+| --- | --- |
+| [stamboom-onderzoek](.claude/skills/stamboom-onderzoek/SKILL.md) | "Begin een stamboom voor mij", "ga door met de volgende generatie" |
+| [stamboom-lange-lijnen](.claude/skills/stamboom-lange-lijnen/SKILL.md) | "Maak de oudste lijnen steviger en daarna langer" |
+| [stamboom-tak](.claude/skills/stamboom-tak/SKILL.md) | "Zoek de tak Jansen uit Voorbeelddorp helemaal uit" |
+| [stamboom-dieper](.claude/skills/stamboom-dieper/SKILL.md) | "Is er meer over deze overgrootvader te vinden, bijvoorbeeld bij de weeskamer?" |
+| [stamboom-broers-zussen](.claude/skills/stamboom-broers-zussen/SKILL.md) | "Zoek alle broers en zussen van mijn betovergrootmoeder" |
+
+They share one standard of proof, [bewijs.md](.claude/skills/stamboom-onderzoek/references/bewijs.md), and one list of sources, [bronnen.md](.claude/skills/stamboom-onderzoek/references/bronnen.md). The sources are mostly Dutch, and strongest for Noord-Brabant.
+
 ## Commands
 
 | Command | What it does |
@@ -30,6 +44,8 @@ npm run dev -- --tree C:\code\FamilyJansen
 | `npm run build` | The public version in `<tree>/out/public`. The only folder that may ever be published |
 | `npm run tree -- check` | The contract, its rules and whether the last round is recorded |
 | `npm run tree -- worklist [p12]` | What is open, nearest generation first |
+| `npm run tree -- lines` | The longest lines, how far each is proven, and the weak links that carry most ancestors |
+| `npm run archive -- link "Jan Jansen\|Bakker\|Peter Jansen\|Smit\|1743\|place"` | Tests one parent link: own wedding, rivals, witnesses |
 | `npm run tree -- round "Title" --report "…"` | Records what a round added, for the timeline |
 | `npm run archive -- couple "Jansen\|Bakker\|1780-1850"` | Searches Open Archieven; the other commands are at the top of [research/cli.ts](research/cli.ts) |
 | `npm run check` | The gate of this repository |

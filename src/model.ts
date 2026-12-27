@@ -3,7 +3,8 @@
 import { type Fact, type Grade, isBirthParent, type Link, type Person, type Tree } from './contract.ts';
 import { shortYear } from './dates.ts';
 
-export const MAX_GENERATIONS = 18;
+/** A stop for a loop in the links; below 31, because a place is worked with as a 32-bit number. */
+export const MAX_GENERATIONS = 30;
 export interface Ancestor {
   person: Person;
   /** 1 is the root, 2n the father of n and 2n + 1 the mother. */

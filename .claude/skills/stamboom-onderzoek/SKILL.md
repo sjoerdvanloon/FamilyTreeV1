@@ -8,7 +8,16 @@ description: Research a family tree from the nearest generation backwards, with 
 Work out somebody's family, nearest first, so that each step stands on proof. Answer the user in their language;
 texts in the tree are in the language of the tree (Dutch by default).
 
-The tools are in the FamilyTreeV1 repository (`C:\code\FamilyTreeV1`). Run the commands there, with `--tree <folder>`.
+This skill is the way from start to finish. For one kind of work there is a smaller one, with the same hard rules:
+
+| The user wants | Skill |
+| --- | --- |
+| Old lines longer, or to know how firm they are | `stamboom-lange-lijnen` |
+| One family name, side or village worked out completely | `stamboom-tak` |
+| More about one person, or proof the church books do not give | `stamboom-dieper` |
+| All brothers and sisters, or all children of a couple | `stamboom-broers-zussen` |
+
+The tools are in the FamilyTreeV1 repository, the folder this skill is in. Run the commands there, with `--tree <folder>`.
 Read `contract/README.md` before the first change to a `tree.json`.
 
 ## Hard rules

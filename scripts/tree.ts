@@ -1,12 +1,14 @@
 // npm run tree -- <command> [--tree <folder>]
 //   check                      the contract and its rules, and whether the last round is recorded
 //   worklist [p12]             what to do next, or what is open for one person
+//   lines                      the longest lines, how far each is proven, and the weak links that carry most
 //   round "Title" [--report "What was found"]   record what changed since the last round
 //   new <folder> --title "Familie Jansen" [--given Jan --surname Jansen --sex m]
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fullName, type Tree } from '../src/contract.ts';
+import { lines } from '../src/lines.ts';
 import { difference, EMPTY, isEmpty, record, snapshot } from '../src/timeline.ts';
 import { currentGeneration, STEP_WORDS, worklist } from '../src/worklist.ts';
 import { folderOf, line, load, loadValid, ROOT, saveTimeline } from './folder.ts';
@@ -17,9 +19,10 @@ const { values, positionals: [command, argument] } = parseArgs({ allowPositional
 try {
   if (command === 'check') check();
   else if (command === 'worklist') work();
+  else if (command === 'lines') longLines();
   else if (command === 'round') round();
   else if (command === 'new') make();
-  else throw Error('Use: npm run tree -- check | worklist [p12] | round "Title" | new <folder> --title "…"');
+  else throw Error('Use: npm run tree -- check | worklist [p12] | lines | round "Title" | new <folder> --title "…"');
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;
@@ -58,6 +61,16 @@ function print({ ancestor, born, open }: ReturnType<typeof worklist>[number]) {
   if (!open.length) console.log('  Every step is done.');
 }
 
+function longLines() {
+  const { longest, weak } = lines(loadValid(folderOf(values.tree)).tree), most = 25;
+  console.log('The longest line behind every great-grandparent:');
+  for (const { end, safe } of longest) console.log(`  ${end.generation} generations to ${end.person.id} ${fullName(end.person)}, proven up to generation ${safe}`);
+  if (!weak.length) { console.log('\nNo weak links: every line holds to its end.'); return; }
+  console.log('\nThe first weak link of a line, the one that carries most ancestors first:');
+  for (const { ancestor: a, behind } of weak.slice(0, most)) console.log(`  ${a.link?.id} (${a.link?.grade}) generation ${a.generation}, carries ${behind}: ${a.person.id} ${fullName(a.person)} as parent of ${a.link?.to}`);
+  if (weak.length > most) console.log(`  and ${weak.length - most} more`);
+}
+
 function round() {
   if (!argument) throw Error('Give the round a title.');
   const { folder, tree, timeline } = loadValid(folderOf(values.tree));
@@ -86,6 +99,7 @@ stamboom-onderzoek there before changing anything). Keep this repository private
 Run from the FamilyTreeV1 folder, with \`--tree ${folder.replaceAll('\\', '/')}\` behind each:
 
 - \`npm run tree -- worklist\`: what to do next. Follow its order.
+- \`npm run tree -- lines\`: the longest lines and their weak links.
 - \`npm run tree -- check\`: before every commit.
 - \`npm run tree -- round "Title" --report "What was found"\`: after every round.
 - \`npm run dev\` shows everything on this computer; \`npm run build\` writes the public version to out/public.

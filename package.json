@@ -1,9 +1,9 @@
 {
   "name": "familytree",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "A data contract, a barebones site and a research skill for a family tree, without anybody's family data",
+  "description": "A data contract, a site and research skills for a family tree, without anybody's family data",
   "engines": {
     "node": ">=24"
   },
@@ -20,9 +20,10 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
+    "@mermaid-js/tiny": "^12.4.1",
     "@sjoerdvanloon/healthkit": "file:vendor/sjoerdvanloon-healthkit-0.7.0.tgz",
-    "@sjoerdvanloon/ui": "file:vendor/sjoerdvanloon-ui-0.29.0.tgz",
-    "@sjoerdvanloon/ui-viz": "file:vendor/sjoerdvanloon-ui-viz-0.9.0.tgz",
+    "@sjoerdvanloon/ui": "file:vendor/sjoerdvanloon-ui-0.37.0.tgz",
+    "@sjoerdvanloon/ui-viz": "file:vendor/sjoerdvanloon-ui-viz-0.18.0.tgz",
     "@types/node": "^24.19.5",
     "eslint": "^10.0.0",
     "typescript": "^6.0.3",

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { Tree } from '../src/contract.ts';
-import { hiddenPeople, PrivacyError, publicTimeline, publicTree } from '../src/privacy.ts';
+import { hiddenPeople, PrivacyError, publicTimeline, publicTree, storyIds } from '../src/privacy.ts';
 import { record, EMPTY } from '../src/timeline.ts';
 
 const NOW = 2026;
@@ -61,6 +61,15 @@ test('private records, sources and pictures stay out', () => {
   assert.ok(!JSON.stringify(out).includes('"s5"'));
   assert.deepEqual(out.media.map(m => m.id), ['m1'], 'a picture with somebody who is alive in it');
   assert.ok(!out.people.some(p => p.id === 'p14'));
+});
+
+test('of a story the public version only tells that there is one, and of the hidden not even that', () => {
+  const t = example();
+  person(t, 'p1').privateStory = 'Een verzonnen verhaal.';
+  const out = publicTree(t, NOW);
+  assert.ok(person(t, 'p17').privateStory?.includes('aambeeld') && !JSON.stringify(out).includes('aambeeld') && !JSON.stringify(out).includes('privateStory'));
+  assert.deepEqual(storyIds(t, out), ['p17']);
+  assert.deepEqual(storyIds(t, t), ['p1', 'p17'], 'the full version');
 });
 
 test('the public timeline names nobody who is hidden, also in a report', () => {

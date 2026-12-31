@@ -49,6 +49,13 @@ Take ends whose whole path is proven. In this order:
 Before about 1600 there are no baptisms to lean on. Two deeds that name the same person need more in common than a name:
 the partner, a plot, a brother or the trade.
 
+When a new ancestor turns out to be in the tree already, do not make a second person: link to the one that is there. Somebody
+who is an ancestor twice stands in two places by itself. Look twice at such a find, because it is also how two namesakes
+get mixed up.
+
+Count the years on every new step. Less than about eighteen or more than about fifty between a mother and her child, or two
+generations within forty years, means that a generation is missing or that two people became one.
+
 Stop at an end when the deeds before it only give the name. Record what was searched, and take the next line.
 
 ## 4. Close

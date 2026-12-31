@@ -71,7 +71,7 @@ test('dates', () => {
 
 test('the places in the pedigree follow the links', () => {
   const places = (t: Tree) => Object.fromEntries(new Model(t).ancestors().map(a => [a.place, a.person.id]));
-  assert.deepEqual(places(example()), { 1: 'p1', 2: 'p2', 3: 'p3', 4: 'p4', 5: 'p5', 6: 'p6', 7: 'p7', 8: 'p8', 9: 'p9', 10: 'p10', 16: 'p12', 17: 'p13' });
+  assert.deepEqual(places(example()), { 1: 'p1', 2: 'p2', 3: 'p3', 4: 'p4', 5: 'p5', 6: 'p6', 7: 'p7', 8: 'p8', 9: 'p9', 10: 'p10', 16: 'p12', 17: 'p13', 18: 'p19', 32: 'p15', 33: 'p16', 36: 'p20', 37: 'p21', 64: 'p17', 65: 'p18' });
   assert.deepEqual(new Model(example()).siblings('p4').map(s => [s.person.id, s.shared]), [['p11', 2]]);
 });
 
@@ -105,6 +105,6 @@ test('a round records what changed, once', () => {
   later.facts.pop();
   assert.throws(() => record(first, later, 'Start', '2026-12-24T10:00Z'), /already a round/);
   const { rounds: [round], state } = record(first, later, 'Second', '2026-12-24T10:00Z');
-  assert.deepEqual([round?.raised, round?.refuted, round?.removed, round?.people], [[['l13', 'B', 'A']], ['l5'], ['f19'], []]);
+  assert.deepEqual([round?.raised, round?.refuted, round?.removed, round?.people], [[['l13', 'B', 'A']], ['l5'], ['f29'], []]);
   assert.ok(isEmpty(difference(state, snapshot(later))));
 });

@@ -16,8 +16,8 @@ const everything = (folder: string) => readdirSync(folder, { recursive: true, wi
 
 test('the public build holds no trace of the living, in any file', async () => {
   const out = await build(copy('public'), false), files = everything(out);
-  for (const file of ['index.html', 'site/app.js', 'src/model.js', 'ui/elements.mjs', 'ui-viz/index.mjs', 'data/tree.json', 'media/prentje-voorbeeld.svg', 'version.json']) assert.ok(existsSync(join(out, file)), file);
-  for (const file of files) for (const name of ['Noor', 'Daan', 'telefoonnummer']) assert.ok(!readFileSync(file, 'utf8').includes(name), `${file}: ${name}`);
+  for (const file of ['index.html', 'site/app.js', 'site/method.js', 'src/model.js', 'src/method.js', 'ui/lists.mjs', 'mermaid/mermaid.tiny.js', 'mermaid/LICENSE', 'ui/elements.mjs', 'ui-viz/index.mjs', 'data/tree.json', 'media/prentje-voorbeeld.svg', 'version.json']) assert.ok(existsSync(join(out, file)), file);
+  for (const file of files) for (const name of ['Noor', 'Daan', 'telefoonnummer', 'aambeeld']) assert.doesNotMatch(readFileSync(file, 'utf8'), new RegExp(`\\b${name}\\b`), `${file}: ${name}`);
   assert.ok(!readFileSync(join(out, 'site', 'app.js'), 'utf8').includes(".ts'"), 'the browser gets .js imports');
   assert.equal(JSON.parse(readFileSync(join(out, 'version.json'), 'utf8')).schema, 1);
 });

@@ -20,6 +20,8 @@ export interface Person {
   living?: boolean;
   private?: boolean;
   summary?: string;
+  /** Told only in the full version; the public one says that there is a story. */
+  privateStory?: string;
   privateNote?: string;
 }
 export interface Fact {
@@ -111,6 +113,8 @@ export interface Round {
 export interface View {
   view: 'full' | 'public';
   timeline: Round[];
+  /** Who has a `privateStory`: only ids of people who are in this version, never what it is about. */
+  stories: string[];
 }
 
 export const isBirthParent = (l: Link): boolean => l.type === 'parent' && l.status === 'accepted' && (l.kind ?? 'birth') === 'birth';

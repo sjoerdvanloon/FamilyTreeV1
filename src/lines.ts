@@ -15,9 +15,17 @@ export interface WeakLink {
 }
 
 const FIRM = new Set(['A', 'F']);
-const firm = (a: Ancestor) => !a.link || FIRM.has(a.link.grade);
+/** Whether the link to the child holds: a record names it, or the family says so. */
+export const firm = (a: Ancestor) => !a.link || FIRM.has(a.link.grade);
 /** The generation in which each branch gets its own line: the great-grandparents. */
 const BRANCH = 4;
+
+/** Everybody on the way from the root to this ancestor, the root first. */
+export function lineTo(ancestors: Ancestor[], place: number): Ancestor[] {
+  const at = new Map(ancestors.map(a => [a.place, a])), out: Ancestor[] = [];
+  for (let p = place; p >= 1; p >>= 1) { const a = at.get(p); if (a) out.unshift(a); }
+  return out;
+}
 
 export function lines(tree: Tree): { longest: Line[]; weak: WeakLink[] } {
   const ancestors = new Model(tree).ancestors(), at = new Map(ancestors.map(a => [a.place, a]));

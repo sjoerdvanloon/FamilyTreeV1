@@ -26,7 +26,7 @@
     "@sjoerdvanloon/ui-viz": "file:vendor/sjoerdvanloon-ui-viz-0.18.0.tgz",
     "@types/node": "^24.19.5",
     "eslint": "^10.0.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.0.0"
   }
 }

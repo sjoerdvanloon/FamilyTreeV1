@@ -78,4 +78,4 @@ A map, GEDCOM import and export, printing, a version behind a sign-in, and a dep
 
 ## Licence
 
-[MIT](LICENSE): use it, change it and share it, as long as the copyright notice stays with it. The packages in [vendor/](vendor/) (SjoerdUi, SjoerdUi Viz and HealthKit) are not covered by it; they have no licence of their own yet. Mermaid, which draws the flowcharts, is MIT too, and the build copies its licence along.
+[MIT](LICENSE): use it, change it and share it, as long as the copyright notice stays with it. The packages in [vendor/](vendor/) (SjoerdUi, SjoerdUi Viz and HealthKit) are [MIT too](vendor/LICENSE), in the versions that are here. Mermaid, which draws the flowcharts, is also MIT. The build copies these licences along; leave them in when you publish a site.

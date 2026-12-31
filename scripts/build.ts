@@ -35,6 +35,7 @@ export async function build(folder: string, full: boolean): Promise<string> {
   }
   cpSync(sourceOf('@sjoerdvanloon/ui'), join(out, 'ui'), { recursive: true });
   cpSync(sourceOf('@sjoerdvanloon/ui-viz'), join(out, 'ui-viz'), { recursive: true });
+  for (const part of ['ui', 'ui-viz']) cpSync(join(ROOT, 'vendor', 'LICENSE'), join(out, part, 'LICENSE'));
 
   // Mermaid draws the flowcharts of Werkwijze; it is a plain script, loaded only there. Its licences go with it.
   const mermaid = sourceOf('@mermaid-js/tiny');

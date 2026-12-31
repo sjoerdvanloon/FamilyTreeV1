@@ -2,6 +2,7 @@
   "name": "familytree",
   "version": "0.2.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "A data contract, a site and research skills for a family tree, without anybody's family data",
   "engines": {

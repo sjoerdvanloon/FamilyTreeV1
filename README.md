@@ -75,3 +75,7 @@ The public version leaves out everybody unless the tree shows that they died, or
 ## Not in it yet
 
 A map, GEDCOM import and export, printing, a version behind a sign-in, and a deployment. [FamilyArchive](https://github.com/sjoerdvanloon/FamilyArchive) has all of these in its own data format; take them from there when a tree needs them. FamilyArchive itself does not use this contract.
+
+## Licence
+
+[MIT](LICENSE): use it, change it and share it, as long as the copyright notice stays with it. The packages in [vendor/](vendor/) (SjoerdUi, SjoerdUi Viz and HealthKit) are not covered by it; they have no licence of their own yet. Mermaid, which draws the flowcharts, is MIT too, and the build copies its licence along.

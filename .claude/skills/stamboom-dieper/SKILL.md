@@ -44,9 +44,10 @@ lived next to it, trades and ages. A guardian on the father's side and one on th
 
 ## 4. What not to publish by itself
 
-Illness, cause of death, violence, crime, bankruptcy and birth outside marriage are often the liveliest finds. Put them in
-`privateNote`, also for somebody from 1650, and ask the user before anything of it goes in a public text. If the parentage
-itself is in the sentence, keep to the parentage.
+Violence, crime, bankruptcy and birth outside marriage are often the liveliest finds. Do not drop them: put the story in
+`privateStory`, also for somebody from 1650. The full version tells it, the public one only says that there is one. Illness,
+cause of death and war records go in `privateNote`, which leaves no trace. Ask the user before anything of either goes in a
+public text. If the parentage itself is in the sentence, keep to the parentage. More in `stamboom-verhalen`.
 
 ## 5. Close
 

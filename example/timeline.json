@@ -1,6 +1,104 @@
 {
  "rounds": [
   {
+   "at": "2026-12-31T08:30Z",
+   "title": "De tak Veld",
+   "report": "Gerrit is waarschijnlijk de vader van Anna. Haar geboorteakte moet dat nog bewijzen; tot die tijd hangen ook zijn ouders aan een zwakke schakel.",
+   "people": [
+    "p19",
+    "p20",
+    "p21"
+   ],
+   "facts": [
+    "f27",
+    "f28",
+    "f29"
+   ],
+   "sources": [
+    "s12"
+   ],
+   "media": [],
+   "links": [
+    "l21",
+    "l22",
+    "l23"
+   ],
+   "raised": [],
+   "lowered": [],
+   "refuted": [],
+   "removed": [],
+   "searches": 1
+  },
+  {
+   "at": "2026-12-31T08:30Z",
+   "title": "Een erfdeling geeft zekerheid",
+   "report": "De erfdeling van 1882 noemt Adriaan met beide ouders. Daarna kon de lijn een generatie verder.",
+   "people": [
+    "p17",
+    "p18"
+   ],
+   "facts": [
+    "f24",
+    "f25",
+    "f26"
+   ],
+   "sources": [
+    "s9",
+    "s10",
+    "s11"
+   ],
+   "media": [],
+   "links": [
+    "l19",
+    "l20"
+   ],
+   "raised": [
+    [
+     "l17",
+     "B",
+     "A"
+    ],
+    [
+     "l18",
+     "B",
+     "A"
+    ]
+   ],
+   "lowered": [],
+   "refuted": [],
+   "removed": [],
+   "searches": 1
+  },
+  {
+   "at": "2026-12-31T08:30Z",
+   "title": "De ouders van Adriaan",
+   "report": "Jacobus en Geertruida passen bij Adriaan, maar geen akte noemt hen samen met hem. Het blijft waarschijnlijk.",
+   "people": [
+    "p15",
+    "p16"
+   ],
+   "facts": [
+    "f20",
+    "f21",
+    "f22",
+    "f23"
+   ],
+   "sources": [
+    "s7",
+    "s8"
+   ],
+   "media": [],
+   "links": [
+    "l17",
+    "l18"
+   ],
+   "raised": [],
+   "lowered": [],
+   "refuted": [],
+   "removed": [],
+   "searches": 2
+  },
+  {
    "at": "2026-12-23T16:04Z",
    "title": "Start van het voorbeeld",
    "report": "Alles in deze stamboom is verzonnen.",
@@ -94,7 +192,14 @@
    "p11",
    "p12",
    "p13",
-   "p14"
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21"
   ],
   "facts": [
    "f1",
@@ -115,7 +220,17 @@
    "f16",
    "f17",
    "f18",
-   "f19"
+   "f19",
+   "f20",
+   "f21",
+   "f22",
+   "f23",
+   "f24",
+   "f25",
+   "f26",
+   "f27",
+   "f28",
+   "f29"
   ],
   "sources": [
    "s1",
@@ -123,7 +238,13 @@
    "s3",
    "s4",
    "s5",
-   "s6"
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12"
   ],
   "media": [
    "m1"
@@ -192,8 +313,36 @@
    "l16": [
     "A",
     "accepted"
+   ],
+   "l17": [
+    "A",
+    "accepted"
+   ],
+   "l18": [
+    "A",
+    "accepted"
+   ],
+   "l19": [
+    "A",
+    "accepted"
+   ],
+   "l20": [
+    "A",
+    "accepted"
+   ],
+   "l21": [
+    "B",
+    "accepted"
+   ],
+   "l22": [
+    "A",
+    "accepted"
+   ],
+   "l23": [
+    "A",
+    "accepted"
    ]
   },
-  "searches": 7
+  "searches": 11
  }
 }

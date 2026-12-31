@@ -14,6 +14,7 @@ A tree is a folder:
 | List | One record is |
 | --- | --- |
 | `people` | A person: names, sex, and `living` or `private` to hide them. No dates here |
+| | `summary` is for everybody. `privateStory` is a lively story that only the full version tells: the public one says **that** there is one (`Smeuïg verhaal`), never what about. `privateNote` leaves no trace at all |
 | `facts` | Something that happened: a birth, a wedding, a job, an address. It names everybody in it with a role, witnesses too |
 | `links` | A parent or a partner, with the reasons for it. Proof belongs to the link, not to the person |
 | `sources` | One deed, card or statement, and what was really read of it (`seen`) |

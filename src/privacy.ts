@@ -51,7 +51,7 @@ export function publicTree(tree: Tree, now?: number): Tree {
   const used = new Set([...facts.flatMap(f => f.sources), ...links.flatMap(l => l.reasons.flatMap(r => r.sources)), ...media.flatMap(m => m.sources)]);
   const result: Tree = {
     schema: 1, title: tree.title, root: tree.root,
-    people: tree.people.filter(p => kept(p.id)).map(({ privateNote: _, private: _p, living: _l, ...p }) => shown(p.id) ? p : { id: p.id, given: HIDDEN_NAME, surname: '', sex: p.sex }),
+    people: tree.people.filter(p => kept(p.id)).map(({ privateNote: _, privateStory: _s, private: _p, living: _l, ...p }) => shown(p.id) ? p : { id: p.id, given: HIDDEN_NAME, surname: '', sex: p.sex }),
     facts, links, media, sources: tree.sources.filter(s => used.has(s.id)), searches: [],
   };
   assertNoNames(tree, hidden, result);
@@ -78,6 +78,12 @@ export function assertNoNames(tree: Tree, hidden: Set<string>, published: unknow
   };
   walk(published, 'tree');
   if (found.length) throw new PrivacyError(`The public version would name someone who may be alive:\n  ${[...new Set(found)].join('\n  ')}\nMove that text to privateNote, mark the record private, or add the name to privacy.allowedNames when it is somebody else who died long ago.`);
+}
+
+/** Who has a story that only the full version tells. Nobody who is hidden: that there is one already says something. */
+export function storyIds(tree: Tree, published: Tree): string[] {
+  const shown = new Set(published.people.filter(p => p.given !== HIDDEN_NAME).map(p => p.id));
+  return tree.people.filter(p => p.privateStory && shown.has(p.id)).map(p => p.id);
 }
 
 export function publicTimeline(rounds: Round[], tree: Tree, published: Tree): Round[] {

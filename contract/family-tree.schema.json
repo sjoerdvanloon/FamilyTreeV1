@@ -54,6 +54,7 @@
         "living": { "description": "true hides this person whatever the dates say. Leave it out when unknown.", "type": "boolean" },
         "private": { "description": "true hides this person from the public version, also when they died long ago.", "type": "boolean" },
         "summary": { "$ref": "#/$defs/text" },
+        "privateStory": { "description": "A lively story that is not for everybody. Only the full version tells it; the public one says that there is one.", "$ref": "#/$defs/text" },
         "privateNote": { "$ref": "#/$defs/text" }
       }
     },

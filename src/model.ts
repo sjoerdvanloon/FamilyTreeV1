@@ -32,6 +32,8 @@ export class Model {
   parents(id: string): Link[] { return this.#parents.get(id) ?? []; }
   children(id: string): Link[] { return this.#children.get(id) ?? []; }
 
+  partners(id: string): Link[] { return this.tree.links.filter(l => l.type === 'partner' && l.status === 'accepted' && (l.from === id || l.to === id)); }
+
   /** Other children of the same accepted parents, with how many parents they share. */
   siblings(id: string): { person: Person; shared: number }[] {
     const count = new Map<string, number>();
@@ -44,10 +46,15 @@ export class Model {
     return (this.factsOf.get(id) ?? []).filter(f => types.includes(f.type) && f.people.some(p => p.person === id && (p.role === 'subject' || p.role === 'partner')));
   }
 
+  /** The first dated birth or baptism, and the first dated death or burial. */
+  ends(id: string): { born: Fact | undefined; died: Fact | undefined } {
+    const dated = (...types: Fact['type'][]) => types.flatMap(t => this.own(id, t)).find(f => f.date);
+    return { born: dated('birth', 'baptism'), died: dated('death', 'burial') };
+  }
+
   /** "1802 – 1870", with a question mark for the side that is not known. */
   years(id: string): string {
-    const year = (...types: Fact['type'][]) => { const dated = types.flatMap(t => this.own(id, t)).find(f => f.date); return dated?.date ? shortYear(dated.date) : ''; };
-    const from = year('birth', 'baptism'), to = year('death', 'burial');
+    const { born, died } = this.ends(id), from = born?.date ? shortYear(born.date) : '', to = died?.date ? shortYear(died.date) : '';
     if (from && !to && this.people.get(id)?.living) return from;
     return from || to ? `${from || '?'} – ${to || '?'}` : '';
   }

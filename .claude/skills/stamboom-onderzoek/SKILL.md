@@ -16,6 +16,7 @@ This skill is the way from start to finish. For one kind of work there is a smal
 | One family name, side or village worked out completely | `stamboom-tak` |
 | More about one person, or proof the church books do not give | `stamboom-dieper` |
 | All brothers and sisters, or all children of a couple | `stamboom-broers-zussen` |
+| Stories, newspapers, court cases | `stamboom-verhalen` |
 
 The tools are in the FamilyTreeV1 repository, the folder this skill is in. Run the commands there, with `--tree <folder>`.
 Read `contract/README.md` before the first change to a `tree.json`.
@@ -93,5 +94,16 @@ One round is one generation, or one branch of it.
 | B | 5 to 7, with brothers and sisters | Every parent link has a deed |
 | C | 8 and 9, per region | Church books, notary and orphan chamber are done |
 | D | Further back | Only behind links that are proven |
+
+## What many rounds taught
+
+- **Measure before and after.** Note the output of `lines` and the proven depth on the page Onderzoek. New names behind a
+  weak link raise the count and not the depth.
+- **When new ancestors stop coming,** the easy records are used up. Change the kind of source (deeds, estates, the scan
+  instead of the index), not the number of searches.
+- **Read `searches` first.** The same search in vain comes back in every round when nobody looks.
+- **Spread a round** over about ten people. One stubborn link can eat a whole day.
+- **An archive's rules hold.** Pause between questions to an index, and when a site refuses automatic reading, give the
+  user the link and the page instead of a way around it.
 
 With several chats on one tree: one branch of the family per chat, and one that merges.

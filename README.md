@@ -1,12 +1,13 @@
 # FamilyTree
 
-The starting point for a family tree of anybody: a data contract, a barebones site and a research skill. **This repository holds no family data.** Every tree is a folder of its own, in a private repository of its own.
+The starting point for a family tree of anybody: a data contract, a site and the skills to do the research with an AI assistant. **This repository holds no family data.** Every tree is a folder of its own, in a private repository of its own.
 
 | Part | Where |
 | --- | --- |
 | The data contract | [contract/README.md](contract/README.md), [family-tree.schema.json](contract/family-tree.schema.json) |
 | The research skills | [.claude/skills/](.claude/skills/), see below |
-| The site: fan, people, dossier, research, sources | [site/](site/) |
+| The site | [site/](site/), see below |
+| Your first evening, step by step | [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md) |
 | Searching Open Archieven | [research/](research/) |
 | A fictional family to look at | [example/](example/) |
 
@@ -21,6 +22,20 @@ npm run dev -- --tree C:\code\FamilyJansen
 
 `worklist` says what to do next. Without `--tree` every command uses the fictional family.
 
+## The site
+
+| Page | What it shows |
+| --- | --- |
+| Boom | The ancestors as a fan, as a tree to zoom and drag (wheel, two fingers, keys, full screen), or per generation |
+| Personen | Everybody, to search, filter, sort and group: who has no proven parents, who misses a date, who has a story |
+| Lange lijnen | How far each line goes back and up to where it is proven, one line step by step, and the weak links that carry most |
+| Levenslijnen | Who lived at the same time |
+| Onderzoek | The proven depth after every round, what to do next, what was ruled out |
+| Werkwijze | Flowcharts of how each kind of round runs |
+| Bronnen | Every source, by kind and by what was really read of it |
+
+Everybody has a row of icons: birth, death, parents, partner, children, work and place, each with how sure it is.
+
 ## The research skills
 
 Open this folder in Claude Code and ask in your own words, in Dutch or English. You need [Node.js](https://nodejs.org) 24 or newer; the searches use the public index of Open Archieven and need no account.
@@ -32,6 +47,7 @@ Open this folder in Claude Code and ask in your own words, in Dutch or English. 
 | [stamboom-tak](.claude/skills/stamboom-tak/SKILL.md) | "Zoek de tak Jansen uit Voorbeelddorp helemaal uit" |
 | [stamboom-dieper](.claude/skills/stamboom-dieper/SKILL.md) | "Is er meer over deze overgrootvader te vinden, bijvoorbeeld bij de weeskamer?" |
 | [stamboom-broers-zussen](.claude/skills/stamboom-broers-zussen/SKILL.md) | "Zoek alle broers en zussen van mijn betovergrootmoeder" |
+| [stamboom-verhalen](.claude/skills/stamboom-verhalen/SKILL.md) | "Zoek leuke verhalen over de familie in de kranten" |
 
 They share one standard of proof, [bewijs.md](.claude/skills/stamboom-onderzoek/references/bewijs.md), and one list of sources, [bronnen.md](.claude/skills/stamboom-onderzoek/references/bronnen.md). The sources are mostly Dutch, and strongest for Noord-Brabant.
 
@@ -54,7 +70,7 @@ They share one standard of proof, [bewijs.md](.claude/skills/stamboom-onderzoek/
 
 The public version leaves out everybody unless the tree shows that they died, or lived 110 years ago. Unknown counts as alive. If a note, title or report still has the full name of a hidden person, the build stops and says where.
 
-**What it cannot see:** a first name alone ("his son Piet"), a nickname that is not in `alsoKnownAs`, or a name inside a picture. Read the texts of recent generations and look at the pictures before publishing.
+**What it cannot see:** a first name alone ("his son Piet"), a nickname that is not in `alsoKnownAs`, or a name inside a picture. A `privateStory` leaves one trace on purpose: the mark that there is a story. Use `privateNote` when even that is too much. Read the texts of recent generations and look at the pictures before publishing.
 
 ## Not in it yet
 
